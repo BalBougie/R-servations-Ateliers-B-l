@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes Ateliers Bougies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF6EF;
+    --ivory-deep:#F1E9DB;
+    --ink:#2F2A26;
+    --ink-soft:#5B534B;
+    --clay:#C4694F;
+    --clay-deep:#A6503A;
+    --sage:#7A8B6F;
+    --sage-deep:#5F6E56;
+    --burgundy:#8B3A3A;
+    --glass:#E3E7E4;
+    --glass-line:#C7CDC7;
+    --wax-fill:#D98C4A;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    min-height:100vh;
+    padding-bottom:100px;
+  }
+  header{
+    padding:32px 20px 20px;
+    text-align:left;
+  }
+  header .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:32px;
+    margin:0 0 4px;
+    line-height:1.05;
+  }
+  header p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+  #list{
+    padding:8px 16px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .empty{
+    margin:40px 20px;
+    padding:32px 20px;
+    border:1.5px dashed var(--glass-line);
+    border-radius:14px;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+  .empty strong{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    color:var(--ink);
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  .card{
+    background:#fff;
+    border-radius:16px;
+    border:1px solid var(--ivory-deep);
+    box-shadow:0 1px 2px rgba(47,42,38,0.04);
+    padding:18px;
+    display:flex;
+    gap:16px;
+  }
+  .card.full{
+    border-color:rgba(139,58,58,0.25);
+  }
+  .jar-wrap{
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:64px;
+  }
+  .jar{
+    width:52px;
+    height:66px;
+    position:relative;
+  }
+  .flame{
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:8px;
+    height:14px;
+    background:radial-gradient(circle at 50% 30%, #FFE8B0, var(--clay) 70%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation:flicker 2.6s ease-in-out infinite;
+    transform-origin:bottom center;
+  }
+  @keyframes flicker{
+    0%,100%{transform:translateX(-50%) scale(1) rotate(0deg);}
+    30%{transform:translateX(-50%) scale(0.94,1.05) rotate(-2deg);}
+    60%{transform:translateX(-50%) scale(1.04,0.96) rotate(2deg);}
+  }
+  .wick{
+    position:absolute;
+    top:-2px;
+    left:50%;
+    transform:translateX(-50%);
+    width:2px;
+    height:6px;
+    background:#3a332c;
+  }
+  .glass{
+    position:absolute;
+    inset:0;
+    border-radius:6px 6px 10px 10px;
+    background:var(--glass);
+    border:1.5px solid var(--glass-line);
+    overflow:hidden;
+  }
+  .fill{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    background:linear-gradient(180deg, var(--wax-fill), var(--clay-deep));
+    transition:height 0.4s ease;
+  }
+  .fill.full{
+    background:linear-gradient(180deg, #B54A4A, var(--burgundy));
+  }
+  .jar-label{
+    margin-top:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.3;
+  }
+  .jar-label b{color:var(--ink);}
+  .content{flex:1; min-width:0;}
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .date-line{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    line-height:1.2;
+  }
+  .time-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--sage-deep);
+    margin-top:2px;
+  }
+  .icon-btn{
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    cursor:pointer;
+    padding:4px;
+    font-size:16px;
+    line-height:1;
+  }
+  .icon-btn:hover{color:var(--burgundy);}
+  .quota-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+  }
+  .quota-badge{
+    padding:2px 8px;
+    border-radius:20px;
+    background:var(--ivory-deep);
+    color:var(--ink-soft);
+  }
+  .quota-badge.full{
+    background:rgba(139,58,58,0.1);
+    color:var(--burgundy);
+  }
+  .edit-quota{
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    cursor:pointer;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+  }
+  .clients{
+    margin-top:12px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .client-chip{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--ivory);
+    border-radius:8px;
+    padding:6px 10px;
+    font-size:13px;
+  }
+  .client-chip button{
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    cursor:pointer;
+    font-size:14px;
+  }
+  .add-client{
+    display:flex;
+    gap:6px;
+    margin-top:10px;
+  }
+  .add-client input{
+    flex:1;
+    border:1px solid var(--glass-line);
+    border-radius:8px;
+    padding:8px 10px;
+    font-family:'Work Sans', sans-serif;
+    font-size:13px;
+    background:var(--ivory);
+  }
+  .add-client input:focus{outline:2px solid var(--sage); outline-offset:1px;}
+  .add-client button{
+    background:var(--sage);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:0 14px;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+  }
+  .add-client button:disabled{
+    background:var(--glass-line);
+    cursor:not-allowed;
+  }
+  .complet-msg{
+    margin-top:8px;
+    font-size:12px;
+    color:var(--burgundy);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .fab{
+    position:fixed;
+    bottom:22px;
+    right:20px;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:var(--clay);
+    color:#fff;
+    border:none;
+    font-size:28px;
+    line-height:1;
+    box-shadow:0 4px 14px rgba(196,105,79,0.4);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .fab:active{transform:scale(0.95);}
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(47,42,38,0.4);
+    display:flex;
+    align-items:flex-end;
+    z-index:10;
+  }
+  .modal{
+    background:var(--ivory);
+    width:100%;
+    border-radius:20px 20px 0 0;
+    padding:24px 20px 28px;
+    animation:slideup 0.25s ease;
+  }
+  @keyframes slideup{from{transform:translateY(30px); opacity:0;} to{transform:translateY(0); opacity:1;}}
+  .modal h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0 0 16px;
+  }
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .field input{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid var(--glass-line);
+    border-radius:10px;
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    background:#fff;
+  }
+  .field input:focus{outline:2px solid var(--sage); outline-offset:1px;}
+  .modal-actions{
+    display:flex;
+    gap:10px;
+    margin-top:6px;
+  }
+  .modal-actions button{
+    flex:1;
+    padding:13px;
+    border-radius:10px;
+    border:none;
+    font-size:15px;
+    font-weight:500;
+    cursor:pointer;
+    font-family:'Work Sans', sans-serif;
+  }
+  .btn-cancel{background:var(--ivory-deep); color:var(--ink);}
+  .btn-save{background:var(--clay); color:#fff;}
+  .loading{padding:40px; text-align:center; color:var(--ink-soft); font-size:14px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Atelier de bougies faites main</div>
+  <h1>Mes ateliers</h1>
+  <p>Un pot par atelier, la cire monte à chaque réservation.</p>
+</header>
+
+<div id="list"><div class="loading">Chargement…</div></div>
+
+<button class="fab" id="openAdd" aria-label="Ajouter un atelier">+</button>
+
+<div id="modalRoot"></div>
+
+<script>
+const STORAGE_KEY = 'ateliers-bougies-v1';
+let ateliers = [];
+let loaded = false;
+
+function uid(){ return 'a' + Date.now() + Math.random().toString(36).slice(2,7); }
+
+async function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    ateliers = raw ? JSON.parse(raw) : [];
+  }catch(e){
+    ateliers = [];
+  }
+  loaded = true;
+  render();
+}
+
+async function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ateliers));
+  }catch(e){
+    console.error('Erreur de sauvegarde', e);
+  }
+}
+
+function formatDate(dateStr){
+  if(!dateStr) return '';
+  const d = new Date(dateStr + 'T00:00:00');
+  const opts = { weekday:'long', day:'numeric', month:'long' };
+  let s = d.toLocaleDateString('fr-FR', opts);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function sortAteliers(){
+  ateliers.sort((a,b) => (a.date||'').localeCompare(b.date||''));
+}
+
+function render(){
+  const list = document.getElementById('list');
+  if(!loaded){ list.innerHTML = '<div class="loading">Chargement…</div>'; return; }
+  if(ateliers.length === 0){
+    list.innerHTML = '<div class="empty"><strong>Aucun atelier pour l\'instant</strong>Appuie sur + pour créer ton premier atelier et fixer son quota de places.</div>';
+    return;
+  }
+  sortAteliers();
+  list.innerHTML = ateliers.map(a => cardHtml(a)).join('');
+}
+
+function cardHtml(a){
+  const count = a.clients.length;
+  const quota = a.quota;
+  const pct = quota > 0 ? Math.min(100, Math.round((count/quota)*100)) : 0;
+  const isFull = count >= quota;
+  const clientsHtml = a.clients.map((c,i) => `
+    <div class="client-chip">
+      <span>${escapeHtml(c)}</span>
+      <button onclick="removeClient('${a.id}', ${i})" aria-label="Retirer">✕</button>
+    </div>`).join('');
+
+  return `
+  <div class="card ${isFull?'full':''}">
+    <div class="jar-wrap">
+      <div class="jar">
+        <div class="wick"></div>
+        ${!isFull ? '<div class="flame"></div>' : ''}
+        <div class="glass">
+          <div class="fill ${isFull?'full':''}" style="height:${pct}%"></div>
+        </div>
+      </div>
+      <div class="jar-label"><b>${count}</b>/${quota}</div>
+    </div>
+    <div class="content">
+      <div class="card-top">
+        <div>
+          <div class="date-line">${formatDate(a.date)}</div>
+          ${a.time ? `<div class="time-line">${a.time}</div>` : ''}
+        </div>
+        <div>
+          <button class="icon-btn" onclick="deleteAtelier('${a.id}')" aria-label="Supprimer l'atelier">🗑</button>
+        </div>
+      </div>
+      <div class="quota-row">
+        <span class="quota-badge ${isFull?'full':''}">${isFull ? 'Complet' : (quota-count)+' place'+(quota-count>1?'s':'')+' restante'+(quota-count>1?'s':'')}</span>
+        <button class="edit-quota" onclick="editQuota('${a.id}')">modifier quota</button>
+      </div>
+      ${count > 0 ? `<div class="clients">${clientsHtml}</div>` : ''}
+      <div class="add-client">
+        <input type="text" placeholder="Nom du client" id="input-${a.id}" ${isFull?'disabled':''}
+          onkeydown="if(event.key==='Enter'){addClient('${a.id}')}">
+        <button onclick="addClient('${a.id}')" ${isFull?'disabled':''}>Ajouter</button>
+      </div>
+      ${isFull ? '<div class="complet-msg">Quota atteint — augmente le quota si tu veux accepter une personne de plus.</div>' : ''}
+    </div>
+  </div>`;
+}
+
+function escapeHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+async function addClient(id){
+  const input = document.getElementById('input-'+id);
+  const name = input.value.trim();
+  if(!name) return;
+  const a = ateliers.find(x => x.id === id);
+  if(!a) return;
+  if(a.clients.length >= a.quota) return;
+  a.clients.push(name);
+  await saveData();
+  render();
+}
+
+async function removeClient(id, idx){
+  const a = ateliers.find(x => x.id === id);
+  if(!a) return;
+  a.clients.splice(idx,1);
+  await saveData();
+  render();
+}
+
+async function deleteAtelier(id){
+  if(!confirm('Supprimer cet atelier et ses réservations ?')) return;
+  ateliers = ateliers.filter(x => x.id !== id);
+  await saveData();
+  render();
+}
+
+function editQuota(id){
+  const a = ateliers.find(x => x.id === id);
+  if(!a) return;
+  const val = prompt('Nouveau quota de places pour cet atelier :', a.quota);
+  if(val === null) return;
+  const n = parseInt(val, 10);
+  if(isNaN(n) || n < 0) return;
+  a.quota = n;
+  saveData().then(render);
+}
+
+// Add atelier modal
+document.getElementById('openAdd').addEventListener('click', () => {
+  const root = document.getElementById('modalRoot');
+  root.innerHTML = `
+  <div class="modal-overlay" id="overlay">
+    <div class="modal">
+      <h2>Nouvel atelier</h2>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="new-date">
+      </div>
+      <div class="field">
+        <label>Heure (optionnel)</label>
+        <input type="time" id="new-time">
+      </div>
+      <div class="field">
+        <label>Quota de places</label>
+        <input type="number" id="new-quota" min="1" value="8">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="cancelAdd">Annuler</button>
+        <button class="btn-save" id="confirmAdd">Créer l'atelier</button>
+      </div>
+    </div>
+  </div>`;
+  document.getElementById('cancelAdd').onclick = () => { root.innerHTML=''; };
+  document.getElementById('overlay').addEventListener('click', (e) => {
+    if(e.target.id === 'overlay') root.innerHTML='';
+  });
+  document.getElementById('confirmAdd').onclick = async () => {
+    const date = document.getElementById('new-date').value;
+    const time = document.getElementById('new-time').value;
+    const quota = parseInt(document.getElementById('new-quota').value, 10) || 1;
+    if(!date){ alert('Choisis une date pour ton atelier.'); return; }
+    ateliers.push({ id: uid(), date, time, quota, clients: [] });
+    await saveData();
+    root.innerHTML = '';
+    render();
+  };
+});
+
+loadData();
+</script>
+</body>
+</html>
